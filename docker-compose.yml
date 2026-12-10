@@ -1,8 +1,8 @@
 services:
   crawlforge:
     # 默认使用 GHCR 上的镜像；如需本地构建，执行 docker compose up -d --build
-    # 把 your-github-name 换成你的 GitHub 用户名，或将环境变量 CRAWLFORGE_IMAGE 指到自己的镜像
-    image: ${CRAWLFORGE_IMAGE:-ghcr.io/your-github-name/crawlforge:latest}
+    # 可用环境变量 CRAWLFORGE_IMAGE 覆盖为其他镜像地址
+    image: ${CRAWLFORGE_IMAGE:-ghcr.io/oceandriel/crawlforge:latest}
     build:
       context: .
     container_name: crawlforge

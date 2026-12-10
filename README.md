@@ -1,8 +1,13 @@
 # CrawlForge
 
+[![build-and-push](https://github.com/oceandriel/CrawlForge/actions/workflows/docker.yml/badge.svg)](https://github.com/oceandriel/CrawlForge/actions/workflows/docker.yml)
+
 > 用一句话描述你想采集什么，AI 自动生成并执行 Python 爬虫，返回整理好的结构化数据。
 
 CrawlForge 是一个轻量、可配置的 AI 自动化爬虫平台。前端为杂志风格的单页应用（TypeScript，零第三方库），后端为纯 Python 标准库 HTTP 服务 + SQLite，单个容器即可部署。
+
+- 仓库：<https://github.com/oceandriel/CrawlForge>
+- 镜像：`ghcr.io/oceandriel/crawlforge`
 
 ## 功能
 
@@ -16,20 +21,32 @@ CrawlForge 是一个轻量、可配置的 AI 自动化爬虫平台。前端为�
 
 ## 快速开始
 
-### 方式一：从 GHCR 拉取（推荐）
+### 获取代码
 
 ```bash
-# 把 your-github-name 换成镜像实际所属账号，或直接设置 CRAWLFORGE_IMAGE
-export CRAWLFORGE_IMAGE=ghcr.io/your-github-name/crawlforge:latest
+git clone https://github.com/oceandriel/CrawlForge.git
+cd CrawlForge
+```
 
+### 方式一：从 GHCR 拉取（推荐）
+
+`docker-compose.yml` 默认镜像为 `ghcr.io/oceandriel/crawlforge:latest`，直接启动即可：
+
+```bash
 docker compose pull
 docker compose up -d
+```
+
+如需使用其他账号或标签，通过环境变量覆盖：
+
+```bash
+CRAWLFORGE_IMAGE=ghcr.io/<owner>/crawlforge:<tag> docker compose up -d
 ```
 
 如果镜像是私有包，先登录：
 
 ```bash
-echo $GITHUB_TOKEN | docker login ghcr.io -u <你的GitHub用户名> --password-stdin
+echo $GITHUB_TOKEN | docker login ghcr.io -u oceandriel --password-stdin
 ```
 
 ### 方式二：本地构建
@@ -119,7 +136,7 @@ $env:CRAWLFORGE_PORT=8098; python app.py
 - 推送 `v*` 标签 → 语义化版本标签
 - 手动触发 `workflow_dispatch`
 
-镜像地址为 `ghcr.io/<owner>/<repo>`，构建缓存使用 GitHub Actions Cache。
+镜像地址为 `ghcr.io/oceandriel/crawlforge`，构建缓存使用 GitHub Actions Cache。首次推送后，需要在仓库的 **Packages** 设置中把镜像可见性改为 public，才能被匿名拉取。
 
 ## 数据与安全
 
