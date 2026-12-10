@@ -1,0 +1,14 @@
+{
+  "name": "crawlforge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI driven, configurable crawler platform — describe data needs in natural language, get structured results.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "start": "python app.py"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

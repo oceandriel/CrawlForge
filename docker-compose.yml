@@ -1,0 +1,22 @@
+services:
+  crawlforge:
+    # 默认使用 GHCR 上的镜像；如需本地构建，执行 docker compose up -d --build
+    # 把 your-github-name 换成你的 GitHub 用户名，或将环境变量 CRAWLFORGE_IMAGE 指到自己的镜像
+    image: ${CRAWLFORGE_IMAGE:-ghcr.io/your-github-name/crawlforge:latest}
+    build:
+      context: .
+    container_name: crawlforge
+    ports:
+      - "8080:8080"
+    volumes:
+      - crawlforge-data:/data
+    environment:
+      CRAWLFORGE_PORT: "8080"
+      # 单次任务最长运行时间（秒）
+      CRAWLFORGE_RUN_TIMEOUT: "600"
+      # 单次任务默认采集上限
+      CRAWLFORGE_MAX_ITEMS: "50"
+    restart: unless-stopped
+
+volumes:
+  crawlforge-data:

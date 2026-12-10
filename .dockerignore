@@ -1,0 +1,9 @@
+.git
+.github
+node_modules
+web/assets
+data
+__pycache__
+*.py[cod]
+*.log
+.env

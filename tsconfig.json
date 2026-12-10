@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "rootDir": "web/src",
+    "outDir": "web/assets",
+    "strict": true,
+    "noImplicitOverride": true,
+    "skipLibCheck": true,
+    "removeComments": false,
+    "sourceMap": false,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["web/src/**/*.ts"]
+}

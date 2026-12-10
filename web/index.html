@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="CrawlForge — 用自然语言描述需求，AI 自动生成并执行爬虫，输出结构化数据。" />
+  <title>CrawlForge · AI 采集编辑台</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f6f2e9'/%3E%3Cpath d='M14 18h36M14 32h24M14 46h30' stroke='%23c63d18' stroke-width='6'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="brand">
+      <a class="wordmark" href="#/workbench">CrawlForge<span class="wordmark-dot">.</span></a>
+      <p class="tagline">AI 采集编辑台 <span>·</span> 用一句话描述，剩下的交给机器</p>
+    </div>
+    <div class="status-cluster">
+      <div class="engine" id="engine-status">
+        <span class="dot"></span><span id="engine-text">引擎空闲</span>
+      </div>
+      <span class="version" id="version-tag">v1.0.0</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="nav">
+    <a data-view="workbench" href="#/workbench">工作台</a>
+    <a data-view="runs" href="#/runs">运行记录</a>
+    <a data-view="models" href="#/models">模型 API</a>
+    <span class="tabs-rule"></span>
+  </nav>
+
+  <main id="app" class="app"></main>
+
+  <footer class="colophon">
+    <span>CrawlForge — Issue 01</span>
+    <span class="colophon-rule"></span>
+    <span>Python · SQLite · 零第三方依赖</span>
+  </footer>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/assets/main.js"></script>
+</body>
+</html>
